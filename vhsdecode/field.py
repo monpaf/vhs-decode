@@ -103,7 +103,7 @@ def field_class_from_formats(system: str, tape_format: str):
             field_class = FieldNTSCVHS
     elif (system == "PAL_M" or system == "NLINHA") and tape_format == "VHS":
         field_class = FieldPALMVHS
-    elif system == "MESECAM" and tape_format == "VHS":
+    elif system in ("SECAM", "MESECAM") and tape_format == "VHS":
         field_class = FieldMESECAMVHS
     elif system == "405":
         if tape_format == "BETAMAX":

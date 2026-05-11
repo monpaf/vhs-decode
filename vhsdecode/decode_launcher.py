@@ -106,6 +106,7 @@ SYSTEM_OPTIONS_DECODE = [
     "NTSCJ",
     "PAL",
     "PAL_M",
+    "SECAM",
     "MESECAM",
     "405",
     "819",

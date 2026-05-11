@@ -695,12 +695,13 @@ Changes the [TV System](https://github.com/oyvindln/vhs-decode/wiki/TV-Systems) 
 
 > [!NOTE]  
 > - Support for PAL-M is **experimental**.
+> - Support for SECAM VHS is **experimental**. It uses native French SECAM VHS RF parameters; colour decoding/export still follows the existing SECAM/MESECAM workflow.
 > - [MESECAM](https://github.com/oyvindln/vhs-decode/wiki/Decoding-SECAM-&-MESECAM) (requires extra GNUradio script for decoding colour after the TBCs currently)
 
 
 `--system` followed by the TV System 
 
-Options are: `NTSC`, `PAL`, `PAL-M`, `NTSC-J` & `MESECAM`
+Options are: `NTSC`, `PAL`, `PAL-M`, `NTSC-J`, `SECAM` & `MESECAM`
 
 For example: `--system NTSC`
 

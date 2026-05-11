@@ -438,6 +438,30 @@ def get_rfparams_mesecam_vhs(rfparams_pal: dict, tape_speed: int = 0) -> dict:
     return params
 
 
+SECAM_DB_SUBCARRIER = 4250000
+SECAM_DR_SUBCARRIER = 4406250
+
+
+def get_rfparams_secam_vhs(rfparams_pal: dict, tape_speed: int = 0) -> dict:
+    params = get_rfparams_pal_vhs(rfparams_pal, tape_speed)
+
+    # Native SECAM VHS records the FM colour subcarriers as colour-under signals.
+    secam_db_under = SECAM_DB_SUBCARRIER / 4
+    secam_dr_under = SECAM_DR_SUBCARRIER / 4
+    params["color_under_carrier"] = (secam_db_under + secam_dr_under) / 2
+    params["chroma_bpf_lower"] = 850000
+    params["chroma_bpf_upper"] = 1400000
+    params["chroma_rotation"] = None
+
+    return params
+
+
+def get_sysparams_secam_vhs(sysparams_pal: dict, tape_speed: int = 0) -> dict:
+    sysparams = get_sysparams_pal_vhs(sysparams_pal, tape_speed)
+    sysparams["fsc_mhz"] = SECAM_DR_SUBCARRIER / 1000000
+    return sysparams
+
+
 def get_sysparams_mesecam_vhs(sysparams_pal: dict, tape_speed: int = 0) -> dict:
     """Get system params for MESECAM VHS"""
 
